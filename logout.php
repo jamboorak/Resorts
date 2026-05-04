@@ -4,22 +4,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Clear all session data
-$_SESSION = [];
+// Clear only user session variables (preserve admin session)
+unset($_SESSION['user_id']);
+unset($_SESSION['fullname']);
+unset($_SESSION['email']);
+unset($_SESSION['role']);
+unset($_SESSION['logged_in']);
 
-// Destroy the session cookie if set
-if (ini_get('session.use_cookies')) {
-    $params = session_get_cookie_params();
-    setcookie(session_name(), '', time() - 42000,
-        $params['path'],
-        $params['domain'],
-        $params['secure'],
-        $params['httponly']
-    );
-}
-
-// Destroy the session
-session_destroy();
+// Clear Google OAuth session variables if they exist
+unset($_SESSION['oauth_state']);
+unset($_SESSION['google_access_token']);
 
 // Redirect to home page
 header('Location: ' . SITE_URL);

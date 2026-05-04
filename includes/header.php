@@ -282,7 +282,8 @@ if (isset($_SESSION['user_id'])) {
             background: #e5e7eb;
             margin: 0.5rem 0;
         }
-    </style>
+
+            </style>
 </head>
 <body>
     <!-- Header -->
@@ -303,6 +304,10 @@ if (isset($_SESSION['user_id'])) {
                     <a href="<?php echo SITE_URL; ?>index.php#rooms">Rooms</a>
                     <?php if ($user->isLoggedIn()): ?>
                         <a href="<?php echo SITE_URL; ?>booking.php">Book Now</a>
+                    <?php endif; ?>
+                    <a href="<?php echo SITE_URL; ?>food-menu.php">Food Menu</a>
+                    
+                    <?php if ($user->isLoggedIn()): ?>
                         <div class="user-avatar-container">
                             <img src="<?php echo !empty($_SESSION['user_avatar']) ? $_SESSION['user_avatar'] : 'https://ui-avatars.com/api/?name=' . urlencode($_SESSION['user_name'] ?? 'User') . '&background=FF7A3D&color=fff&size=32'; ?>" 
                                  alt="User Avatar" 
@@ -441,7 +446,8 @@ if (isset($_SESSION['user_id'])) {
                 closeUserDropdown();
             }
         });
-    </script>
+
+            </script>
 
     <!-- Flash Messages -->
     <?php if (isset($_SESSION['success'])): ?>
