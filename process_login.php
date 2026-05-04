@@ -1,5 +1,8 @@
 <?php
 require_once 'config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Handle logout
 if (isset($_GET['logout']) && $_GET['logout'] == 1) {

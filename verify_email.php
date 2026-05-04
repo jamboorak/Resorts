@@ -4,6 +4,10 @@
  * Handles email verification for user accounts
  */
 
+require_once 'config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once 'models/UserAccount.php';
 require_once 'config/database.php';
 

@@ -1,9 +1,9 @@
 <?php
-require_once '../config/database.php';
 require_once '../config/config.php';
-
-// Start session
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once '../config/database.php';
 
 echo "<h2>Admin Access Test</h2>";
 

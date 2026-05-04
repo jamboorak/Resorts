@@ -1,5 +1,8 @@
 <?php
 require_once 'config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once 'config/database.php';
 require_once 'models/User.php';
 
@@ -11,9 +14,10 @@ header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
 
 /**
  * Google OAuth Configuration
+ * These values should be set as environment variables
  */
-define('GOOGLE_CLIENT_ID', 'YOUR_GOOGLE_CLIENT_ID');
-define('GOOGLE_CLIENT_SECRET', 'YOUR_GOOGLE_CLIENT_SECRET');
+define('GOOGLE_CLIENT_ID', $_ENV['GOOGLE_CLIENT_ID'] ?? '');
+define('GOOGLE_CLIENT_SECRET', $_ENV['GOOGLE_CLIENT_SECRET'] ?? '');
 define('GOOGLE_REDIRECT_URI', SITE_URL . 'google-callback.php');
 
 /**

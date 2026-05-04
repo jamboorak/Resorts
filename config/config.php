@@ -19,6 +19,17 @@ define('DB_NAME', 'resort_db');
 define('SESSION_LIFETIME', 3600); // 1 hour
 define('SESSION_NAME', 'resort_session');
 
+// Apply session configuration
+ini_set('session.gc_maxlifetime', SESSION_LIFETIME);
+ini_set('session.cookie_lifetime', SESSION_LIFETIME);
+session_name(SESSION_NAME);
+
+// Set session cookie parameters
+ini_set('session.cookie_secure', false); // Set to true if using HTTPS
+ini_set('session.cookie_httponly', true);
+ini_set('session.cookie_samesite', 'Lax');
+ini_set('session.cookie_path', '/');
+
 // Security Configuration
 define('HASH_ALGO', PASSWORD_DEFAULT);
 define('MIN_PASSWORD_LENGTH', 6);

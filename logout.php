@@ -1,5 +1,8 @@
 <?php
 require_once 'config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 // Clear all session data
 $_SESSION = [];

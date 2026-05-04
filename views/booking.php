@@ -1,5 +1,8 @@
 ﻿<?php
 require_once __DIR__ . '/../config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/../config/database.php';
 
 // Determine if user is logged in (require actual login)
@@ -192,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .booking-page {
-            padding: 2rem 1rem 4rem;
+            padding: 1rem 1rem 4rem;
             max-width: 1100px;
             margin: 0 auto;
         }
@@ -203,7 +206,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
-            margin-bottom: 2rem;
+            margin: 0 0 2rem;
         }
 
         .booking-header h1 {
@@ -701,6 +704,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button class="btn-select-date" onclick="openDatePickerModal()"><i class="fas fa-calendar-day"></i> Select Date</button>
         </div>
 
+        <!-- Date Selection Notice -->
+        <div id="dateNotice" style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 0.75rem; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+            <i class="fas fa-exclamation-triangle" style="color: #856404; font-size: 1.25rem; flex-shrink: 0;"></i>
+            <span style="color: #856404; font-weight: 600;">⚠️ Please select a reservation date first before adding rooms or cottages to your booking.</span>
+        </div>
+
         <div class="booking-controls">
             <div class="tab-buttons">
                 <button class="tab-button active" data-tab="rooms">Rooms</button>
@@ -733,11 +742,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <?php else: ?>
                                 <p class="booking-card-meta"><?php echo htmlspecialchars($roomItem['description']); ?></p>
                             <?php endif; ?>
-                            <p class="booking-card-meta">₱<?php echo number_format($roomItem['price_per_night'], 2); ?> / night</p>
+                            <p class="booking-card-meta">₱<?php echo number_format($roomItem['price_per_night'], 2); ?></p>
                                                     </div>
                         <div class="booking-card-right">
                             <div class="booking-card-actions">
-                                <button type="button" class="btn-view" onclick="openBookingModal(this)" data-name="<?php echo htmlspecialchars($roomItem['name'], ENT_QUOTES); ?>" data-description="<?php echo htmlspecialchars($roomItem['description'], ENT_QUOTES); ?>" data-price="₱<?php echo number_format($roomItem['price_per_night'], 2); ?> / night" data-capacity="<?php echo htmlspecialchars($roomItem['capacity'], ENT_QUOTES); ?>" data-summary="<?php echo htmlspecialchars($roomDetail['summary'] ?? '', ENT_QUOTES); ?>" data-extras="<?php echo htmlspecialchars($roomDetail['extras'] ?? '', ENT_QUOTES); ?>" data-image="<?php echo htmlspecialchars($roomItem['image_url'] ?? '', ENT_QUOTES); ?>" data-price-num="<?php echo $roomItem['price_per_night']; ?>">Details</button>
+                                <button type="button" class="btn-view" onclick="openBookingModal(this)" data-name="<?php echo htmlspecialchars($roomItem['name'], ENT_QUOTES); ?>" data-description="<?php echo htmlspecialchars($roomItem['description'], ENT_QUOTES); ?>" data-price="₱<?php echo number_format($roomItem['price_per_night'], 2); ?>" data-capacity="<?php echo htmlspecialchars($roomItem['capacity'], ENT_QUOTES); ?>" data-summary="<?php echo htmlspecialchars($roomDetail['summary'] ?? '', ENT_QUOTES); ?>" data-extras="<?php echo htmlspecialchars($roomDetail['extras'] ?? '', ENT_QUOTES); ?>" data-image="<?php echo htmlspecialchars($roomItem['image_url'] ?? '', ENT_QUOTES); ?>" data-price-num="<?php echo $roomItem['price_per_night']; ?>">Details</button>
                                 <button type="button" class="btn-add" onclick="addToReservation('room', <?php echo $roomItem['id']; ?>, '<?php echo htmlspecialchars($roomItem['name'], ENT_QUOTES); ?>', <?php echo $roomItem['price_per_night']; ?>, <?php echo $roomItem['capacity']; ?>)">Add</button>
                             </div>
                         </div>
@@ -765,11 +774,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                             <h2 class="booking-card-title"><?php echo htmlspecialchars($cottage['name']); ?></h2>
                             <p class="booking-card-meta">Good for <?php echo htmlspecialchars($cottage['capacity']); ?> people</p>
-                            <p class="booking-card-meta">₱<?php echo number_format($cottage['price_per_night'], 2); ?> / night</p>
+                            <p class="booking-card-meta">₱<?php echo number_format($cottage['price_per_night'], 2); ?></p>
                                                     </div>
                         <div class="booking-card-right">
                             <div class="booking-card-actions">
-                                <button type="button" class="btn-view" onclick="openBookingModal(this)" data-name="<?php echo htmlspecialchars($cottage['name'], ENT_QUOTES); ?>" data-description="<?php echo htmlspecialchars($cottage['description'], ENT_QUOTES); ?>" data-price="₱<?php echo number_format($cottage['price_per_night'], 2); ?> / night" data-capacity="<?php echo htmlspecialchars($cottage['capacity'], ENT_QUOTES); ?>" data-image="<?php echo htmlspecialchars($cottage['image_url'] ?? '', ENT_QUOTES); ?>" data-price-num="<?php echo $cottage['price_per_night']; ?>">Details</button>
+                                <button type="button" class="btn-view" onclick="openBookingModal(this)" data-name="<?php echo htmlspecialchars($cottage['name'], ENT_QUOTES); ?>" data-description="<?php echo htmlspecialchars($cottage['description'], ENT_QUOTES); ?>" data-price="₱<?php echo number_format($cottage['price_per_night'], 2); ?>" data-capacity="<?php echo htmlspecialchars($cottage['capacity'], ENT_QUOTES); ?>" data-image="<?php echo htmlspecialchars($cottage['image_url'] ?? '', ENT_QUOTES); ?>" data-price-num="<?php echo $cottage['price_per_night']; ?>">Details</button>
                                 <button type="button" class="btn-add" onclick="addToReservation('cottage', <?php echo $cottage['id']; ?>, '<?php echo htmlspecialchars($cottage['name'], ENT_QUOTES); ?>', <?php echo $cottage['price_per_night']; ?>, <?php echo $cottage['capacity']; ?>)">Add</button>
                             </div>
                         </div>
@@ -837,7 +846,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <span id="modalStatus">Available</span>
                         </div>
                         <div class="booking-modal-meta">
-                            <span><strong>Price</strong><strong id="modalPrice">₱0.00 / night</strong></span>
+                            <span><strong>Price</strong><strong id="modalPrice">₱0.00</strong></span>
                             <span><strong>Capacity</strong><strong id="modalCapacity">0 people</strong></span>
                         </div>
                         <p id="modalDescription" style="color:#64748b; margin:1rem 0; line-height:1.7;">Room description goes here.</p>
@@ -927,6 +936,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Add item to reservation cart
         function addToReservation(type, id, name, price, capacity) {
+            // Check if user has selected a date before adding items
+            if (!selectedDate) {
+                const confirmSelect = confirm('⚠️ Please select a date first!\n\nWould you like to select a date now?');
+                if (confirmSelect) {
+                    openDatePickerModal();
+                }
+                return;
+            }
+
             const existingIndex = reservationCart.findIndex(item => item.type === type && item.id === id);
             
             if (existingIndex >= 0) {
@@ -1273,7 +1291,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             title.textContent = button.dataset.name || 'Room #';
             description.textContent = button.dataset.description || 'Room details are not available.';
-            price.textContent = button.dataset.price || '₱0.00 / night';
+            price.textContent = button.dataset.price || '₱0.00';
             capacity.textContent = button.dataset.capacity ? button.dataset.capacity + ' people' : '0 people';
             status.textContent = 'Available';
             summary.textContent = button.dataset.summary || '';
@@ -1361,15 +1379,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             selectedDate = dateValue;
             
+            // Update the "Select Date" button to show the selected date
+            const dateBtn = document.querySelector('.btn-select-date');
+            const formattedDate = new Date(selectedDate).toLocaleDateString('en-PH', { 
+                month: 'short', 
+                day: 'numeric',
+                year: 'numeric'
+            });
+            dateBtn.innerHTML = '<i class="fas fa-check-circle" style="color: #27ae60; margin-right: 0.5rem;"></i> Date: ' + formattedDate;
+            dateBtn.style.background = '#e8f5e9';
+            dateBtn.style.color = '#1b5e20';
+            dateBtn.style.borderColor = '#27ae60';
+            
+            // Hide the date notice once a date is selected
+            const dateNotice = document.getElementById('dateNotice');
+            if (dateNotice) {
+                dateNotice.style.display = 'none';
+            }
+            
             // Show selected date in reservation modal when opened
             const dateSection = document.getElementById('selectedDateSection');
             const dateDisplay = document.getElementById('reservationSelectedDate');
-            const formattedDate = new Date(selectedDate).toLocaleDateString('en-PH', { 
+            const formattedDateLong = new Date(selectedDate).toLocaleDateString('en-PH', { 
                 month: 'long', 
                 day: 'numeric',
                 year: 'numeric'
             });
-            dateDisplay.textContent = formattedDate;
+            dateDisplay.textContent = formattedDateLong;
             dateSection.style.display = 'block';
             
             closeDatePickerModal();

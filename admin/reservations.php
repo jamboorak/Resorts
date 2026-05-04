@@ -1,16 +1,13 @@
 <?php
-require_once '../config/database.php';
 require_once '../config/config.php';
-
-// Check if user is logged in and is admin
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.php");
-    exit();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
+require_once '../config/database.php';
 
-// Simple admin check - you might want to implement proper role-based access
-if ($_SESSION['user_id'] != 1) {
-    header("Location: ../index.php");
+// Check if admin is logged in
+if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+    header("Location: login.php");
     exit();
 }
 

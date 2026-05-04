@@ -1,5 +1,8 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../models/Review.php';
@@ -321,11 +324,11 @@ if (isset($_SESSION['user_id'])) {
                                 </div>
                                 
                                 <div class="user-dropdown-menu">
-                                    <a href="<?php echo SITE_URL; ?>profile.php" class="user-dropdown-item">
+                                    <a href="<?php echo SITE_URL; ?>profile.php" class="user-dropdown-item" onclick="event.stopPropagation()">
                                         <i class="fas fa-user"></i>
                                         My Profile
                                     </a>
-                                    <a href="<?php echo SITE_URL; ?>my-bookings.php" class="user-dropdown-item">
+                                    <a href="<?php echo SITE_URL; ?>my-bookings.php" class="user-dropdown-item" onclick="event.stopPropagation()">
                                         <i class="fas fa-calendar-check"></i>
                                         My Bookings
                                     </a>
@@ -333,7 +336,7 @@ if (isset($_SESSION['user_id'])) {
                                     <div class="user-dropdown-divider"></div>
                                     <div class="user-dropdown-section-title" style="padding: 0.5rem 1rem; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Recent Reservations</div>
                                     <?php foreach ($recentReservations as $res): ?>
-                                    <a href="<?php echo SITE_URL; ?>my-bookings.php?reservation=<?php echo $res['id']; ?>" class="user-dropdown-item" style="padding: 0.75rem 1rem;">
+                                    <a href="<?php echo SITE_URL; ?>my-bookings.php?reservation=<?php echo $res['id']; ?>" class="user-dropdown-item" style="padding: 0.75rem 1rem;" onclick="event.stopPropagation()">
                                         <i class="fas fa-calendar"></i>
                                         <span style="display: flex; flex-direction: column; gap: 0.25rem;">
                                             <span style="font-size: 0.85rem; color: #334e68;"><?php echo htmlspecialchars($res['item_names'] ?? 'Reservation #' . $res['id']); ?></span>
@@ -343,7 +346,7 @@ if (isset($_SESSION['user_id'])) {
                                     <?php endforeach; ?>
                                     <?php endif; ?>
                                     <div class="user-dropdown-divider"></div>
-                                    <a href="<?php echo SITE_URL; ?>logout.php" class="user-dropdown-item">
+                                    <a href="<?php echo SITE_URL; ?>logout.php" class="user-dropdown-item" onclick="event.stopPropagation()">
                                         <i class="fas fa-sign-out-alt"></i>
                                         Log out
                                     </a>
