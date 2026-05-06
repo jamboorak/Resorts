@@ -8,7 +8,7 @@ require_once 'models/User.php';
 
 // Check if user is logged in BEFORE including header
 if (!isset($_SESSION['user_id'])) {
-    header('Location: ' . SITE_URL . 'login.php');
+    header('Location: ' . SITE_URL . 'google-auth.php?action=login');
     exit();
 }
 

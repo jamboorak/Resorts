@@ -14,10 +14,10 @@ header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
 
 /**
  * Google OAuth Configuration
- * These values should be set as environment variables
+ * You need to set these values from Google Cloud Console
  */
-define('GOOGLE_CLIENT_ID', $_ENV['GOOGLE_CLIENT_ID'] ?? '');
-define('GOOGLE_CLIENT_SECRET', $_ENV['GOOGLE_CLIENT_SECRET'] ?? '');
+define('GOOGLE_CLIENT_ID', 'your-google-client-id-here');
+define('GOOGLE_CLIENT_SECRET', 'your-google-client-secret-here');
 define('GOOGLE_REDIRECT_URI', SITE_URL . 'google-callback.php');
 
 /**
@@ -40,9 +40,9 @@ if (isset($_GET['error'])) {
         header('Location: ' . SITE_URL . 'google-auth.php');
         exit;
     } else {
-        // Other OAuth errors - redirect to login page with error message
+        // Other OAuth errors - redirect to Google login page with error message
         $_SESSION['error'] = 'Google sign-in failed: ' . htmlspecialchars($error_description);
-        header('Location: ' . SITE_URL . 'login.php');
+        header('Location: ' . SITE_URL . 'google-auth.php?action=login');
         exit;
     }
 }

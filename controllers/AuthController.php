@@ -18,7 +18,7 @@ class AuthController {
      */
     public function register() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('signup.php');
+            $this->redirect('google-auth.php?action=login');
             return;
         }
         
@@ -31,11 +31,11 @@ class AuthController {
         
         if ($result['success']) {
             $_SESSION['success'] = $result['message'];
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
         } else {
             $_SESSION['error'] = $result['message'];
             $_SESSION['form_data'] = $_POST;
-            $this->redirect('signup.php');
+            $this->redirect('google-auth.php?action=login');
         }
     }
     
@@ -44,7 +44,7 @@ class AuthController {
      */
     public function login() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
             return;
         }
         
@@ -59,7 +59,7 @@ class AuthController {
         } else {
             $_SESSION['error'] = $result['message'];
             $_SESSION['form_data'] = $_POST;
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
         }
     }
     
@@ -84,7 +84,7 @@ class AuthController {
     public function updateProfile() {
         if (!$this->user->isLoggedIn()) {
             $_SESSION['error'] = 'Please login to update your profile';
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
             return;
         }
         
@@ -116,7 +116,7 @@ class AuthController {
     public function changePassword() {
         if (!$this->user->isLoggedIn()) {
             $_SESSION['error'] = 'Please login to change your password';
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
             return;
         }
         
@@ -153,7 +153,7 @@ class AuthController {
     public function requireAuth() {
         if (!$this->user->isLoggedIn()) {
             $_SESSION['error'] = 'Please login to continue';
-            $this->redirect('login.php');
+            $this->redirect('google-auth.php?action=login');
             exit();
         }
     }

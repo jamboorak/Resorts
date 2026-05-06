@@ -176,15 +176,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Your Stay - Villa Soledad</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
+<?php
+$pageTitle = 'Book Your Stay';
+$pageHead = <<<PAGE_HEAD
+<style>
         html, body {
             margin: 0;
             padding: 0;
@@ -681,8 +676,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             color: #102a43;
         }
     </style>
-</head>
-<body>
+PAGE_HEAD;
+?>
     <?php require_once __DIR__ . '/../includes/header.php'; ?>
 
     <!-- Date Picker Modal -->
@@ -698,7 +693,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 
-    <main class="booking-page">
+    <main class="booking-page" style="margin-top: 0;">
         <div class="booking-header">
             <h1>Start your booking now!</h1>
             <button class="btn-select-date" onclick="openDatePickerModal()"><i class="fas fa-calendar-day"></i> Select Date</button>
@@ -1159,7 +1154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             const isLoggedIn = <?php echo $isLoggedIn ? 'true' : 'false'; ?>;
             if (!isLoggedIn) {
                 alert('Please log in to make a reservation.');
-                window.location.href = '<?php echo SITE_URL; ?>login.php';
+                window.location.href = '<?php echo SITE_URL; ?>google-auth.php?action=login';
                 return;
             }
 

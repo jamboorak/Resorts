@@ -5,7 +5,7 @@ require_once '../config/config.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    header('Location: ../login.php');
+    header('Location: ../google-auth.php?action=login');
     exit();
 }
 
@@ -296,7 +296,7 @@ $userReviews = $reviewResult->fetch_all(MYSQLI_ASSOC);
                     <a href="dashboard.php" class="btn-profile" style="background-color: var(--accent-orange);">
                         <i class="fas fa-user-circle"></i> Dashboard
                     </a>
-                    <a href="../process_login.php?logout=1" style="color: var(--white); text-decoration: none; margin-left: 0.5rem;">Logout</a>
+                    <a href="../logout.php" style="color: var(--white); text-decoration: none; margin-left: 0.5rem;">Logout</a>
                 </nav>
             </div>
         </div>

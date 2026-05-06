@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 // Redirect if not logged in
 if (!$user->isLoggedIn()) {
-    header('Location: ' . SITE_URL . 'login.php');
+    header('Location: ' . SITE_URL . 'google-auth.php?action=login');
     exit();
 }
 

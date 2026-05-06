@@ -61,7 +61,7 @@ $pageTitle = 'Guest Reviews - Villa Soledad Garden Resort';
                         <?php if ($user->isLoggedIn()): ?>
                             <a href="index.php#reviews" class="btn-primary" style="display: inline-block; margin-top: 1rem; background: #FF7A3D; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Write a Review</a>
                         <?php else: ?>
-                            <a href="login.php" class="btn-primary" style="display: inline-block; margin-top: 1rem; background: #FF7A3D; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Login to Review</a>
+                            <a href="google-auth.php?action=login" class="btn-primary" style="display: inline-block; margin-top: 1rem; background: #FF7A3D; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Login to Review</a>
                         <?php endif; ?>
                     </div>
                 <?php else: ?>
@@ -115,7 +115,7 @@ $pageTitle = 'Guest Reviews - Villa Soledad Garden Resort';
                 <?php if ($user->isLoggedIn()): ?>
                     <a href="index.php#reviews" class="btn-primary" style="display: inline-block; background: #FF7A3D; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">Write a Review</a>
                 <?php else: ?>
-                    <a href="login.php" class="btn-primary" style="display: inline-block; background: #FF7A3D; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">Login to Write Review</a>
+                    <a href="google-auth.php?action=login" class="btn-primary" style="display: inline-block; background: #FF7A3D; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s;">Login to Write Review</a>
                 <?php endif; ?>
             </div>
         </div>

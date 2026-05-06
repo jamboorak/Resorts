@@ -69,7 +69,7 @@ if (!empty($token)) {
                     </div>
                     
                     <div class="verification-actions">
-                        <a href="login.php" class="btn-primary btn-full">
+                        <a href="google-auth.php?action=login" class="btn-primary btn-full">
                             <i class="fas fa-sign-in-alt"></i>
                             Proceed to Login
                         </a>
@@ -83,7 +83,7 @@ if (!empty($token)) {
                     </div>
                     
                     <div class="verification-actions">
-                        <a href="login.php" class="btn-secondary btn-full">
+                        <a href="google-auth.php?action=login" class="btn-secondary btn-full">
                             <i class="fas fa-arrow-left"></i>
                             Back to Login
                         </a>

@@ -284,6 +284,7 @@ if (isset($_SESSION['user_id'])) {
         }
 
             </style>
+        <?php echo isset($pageHead) ? $pageHead : ''; ?>
 </head>
 <body>
     <!-- Header -->

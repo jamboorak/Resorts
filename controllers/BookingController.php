@@ -22,7 +22,7 @@ class BookingController {
     public function requireAuth() {
         if (!$this->user->isLoggedIn()) {
             $_SESSION['error'] = 'Please login to make a booking';
-            header("Location: login.php");
+            header("Location: google-auth.php?action=login");
             exit();
         }
     }

@@ -14,10 +14,10 @@ header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
 
 /**
  * Google OAuth Configuration
- * These values should be set as environment variables
+ * You need to set these values from Google Cloud Console
  */
-define('GOOGLE_CLIENT_ID', $_ENV['GOOGLE_CLIENT_ID'] ?? '');
-define('GOOGLE_CLIENT_SECRET', $_ENV['GOOGLE_CLIENT_SECRET'] ?? '');
+define('GOOGLE_CLIENT_ID', 'your-google-client-id-here');
+define('GOOGLE_CLIENT_SECRET', 'your-google-client-secret-here');
 define('GOOGLE_REDIRECT_URI', SITE_URL . 'google-callback.php');
 
 // Check if this is an authorization request
@@ -316,8 +316,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'login') {
             
             // Handle back button
             window.addEventListener('popstate', function(event) {
-                // Redirect to login page when back button is pressed
-                window.location.href = '<?php echo SITE_URL; ?>login.php';
+                // Redirect to Google sign-in when back button is pressed
+                window.location.href = '<?php echo SITE_URL; ?>google-auth.php?action=login';
             });
         });
 

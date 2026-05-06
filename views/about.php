@@ -159,7 +159,7 @@ $userName = $isLoggedIn ? $_SESSION['user_name'] : '';
                             <i class="fas fa-user-circle"></i> <?php echo htmlspecialchars($userName); ?>
                         </a>
                     <?php else: ?>
-                        <a href="../login.php" class="btn-profile">
+                        <a href="../google-auth.php?action=login" class="btn-profile">
                             <i class="fas fa-user-circle"></i> Login/Sign Up
                         </a>
                     <?php endif; ?>

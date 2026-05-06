@@ -7,8 +7,8 @@ require_once 'config/database.php';
 
 // Check if user is logged in
 if (!isset($_SESSION['user_id'])) {
-    // No session - redirect to login or show message
-    header("Location: login.php");
+    // No session - redirect to Google sign-in
+    header("Location: google-auth.php?action=login");
     exit();
 }
 
