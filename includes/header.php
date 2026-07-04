@@ -207,7 +207,8 @@ if (isset($_SESSION['user_id'])) {
             border-radius: 12px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
             border: 1px solid rgba(0, 0, 0, 0.08);
-            min-width: 280px;
+            min-width: 340px;
+            max-width: 420px;
             z-index: 1000;
             display: none;
             overflow: hidden;
@@ -251,7 +252,7 @@ if (isset($_SESSION['user_id'])) {
         }
 
         .user-dropdown-menu {
-            padding: 0.5rem;
+            padding: 0.75rem;
         }
 
         .user-dropdown-item {
@@ -275,6 +276,108 @@ if (isset($_SESSION['user_id'])) {
         .user-dropdown-item i {
             width: 16px;
             color: #000000;
+        }
+
+        .reservation-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .reservation-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .reservation-card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+
+        .reservation-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: white;
+        }
+
+        .reservation-status.pending { background: #f59e0b; }
+        .reservation-status.approved { background: #10b981; }
+        .reservation-status.cancelled { background: #ef4444; }
+
+        .reservation-card-meta {
+            display: grid;
+            gap: 0.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .reservation-card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: #475569;
+        }
+
+        .reservation-card-section {
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .reservation-card-section strong {
+            display: block;
+            font-size: 0.78rem;
+            color: #0f172a;
+            margin-bottom: 0.2rem;
+        }
+
+        .reservation-card-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .reservation-card-detail {
+            flex: 1 1 45%;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 0.65rem 0.75rem;
+            font-size: 0.82rem;
+            color: #334155;
+        }
+
+        .reservation-card-action {
+            display: block;
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.75rem 0.9rem;
+            text-align: center;
+            border-radius: 12px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .reservation-card-action:hover {
+            background: #2563eb;
         }
 
         .user-dropdown-divider {
@@ -338,19 +441,6 @@ if (isset($_SESSION['user_id'])) {
                                         <i class="fas fa-calendar-check"></i>
                                         My Bookings
                                     </a>
-                                    <?php if (!empty($recentReservations)): ?>
-                                    <div class="user-dropdown-divider"></div>
-                                    <div class="user-dropdown-section-title" style="padding: 0.5rem 1rem; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Recent Reservations</div>
-                                    <?php foreach ($recentReservations as $res): ?>
-                                    <a href="<?php echo SITE_URL; ?>my-bookings.php?reservation=<?php echo $res['id']; ?>" class="user-dropdown-item" style="padding: 0.75rem 1rem;" onclick="event.stopPropagation()">
-                                        <i class="fas fa-calendar"></i>
-                                        <span style="display: flex; flex-direction: column; gap: 0.25rem;">
-                                            <span style="font-size: 0.85rem; color: #334e68;"><?php echo htmlspecialchars($res['item_names'] ?? 'Reservation #' . $res['id']); ?></span>
-                                            <span style="font-size: 0.75rem; color: #64748b;">₱<?php echo number_format($res['total_amount'], 2); ?> • <?php echo date('M d, Y', strtotime($res['created_at'])); ?></span>
-                                        </span>
-                                    </a>
-                                    <?php endforeach; ?>
-                                    <?php endif; ?>
                                     <div class="user-dropdown-divider"></div>
                                     <a href="<?php echo SITE_URL; ?>logout.php" class="user-dropdown-item">
                                         <i class="fas fa-sign-out-alt"></i>

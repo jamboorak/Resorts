@@ -91,6 +91,13 @@ foreach ($reservations as &$reservation) {
             color: #333;
         }
 
+        .admin-page .container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
         .admin-container {
             display: flex;
             min-height: 100vh;
@@ -105,6 +112,10 @@ foreach ($reservations as &$reservation) {
             position: fixed;
             height: 100vh;
             overflow-y: auto;
+        }
+
+        .header .container {
+            padding: 0 2rem;
         }
 
         .sidebar-header {
@@ -416,7 +427,7 @@ foreach ($reservations as &$reservation) {
         }
     </style>
 </head>
-<body>
+<body class="admin-page">
     <div class="admin-container">
         <!-- Sidebar Navigation -->
         <aside class="sidebar">

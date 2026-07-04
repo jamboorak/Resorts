@@ -60,20 +60,32 @@ $reviews = $reviewsResult->fetch_all(MYSQLI_ASSOC);
     <link rel="stylesheet" href="../css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        .admin-page .container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
         .admin-container {
             display: grid;
             grid-template-columns: 250px 1fr;
-            gap: 2rem;
+            gap: 0;
             min-height: calc(100vh - 200px);
-            margin: 2rem 0;
+            width: 100%;
+            margin: 0;
         }
 
         .admin-sidebar {
             background: var(--white);
             padding: 1.5rem;
-            border-radius: 10px;
-            height: fit-content;
+            border-radius: 0;
+            min-height: calc(100vh - 130px);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header .container {
+            padding: 0 2rem;
         }
 
         .sidebar-menu {
@@ -440,7 +452,7 @@ $reviews = $reviewsResult->fetch_all(MYSQLI_ASSOC);
         }
     </style>
 </head>
-<body>
+<body class="admin-page">
     <!-- Header & Navigation -->
     <header class="header">
         <div class="container">

@@ -969,10 +969,6 @@ PAGE_HEAD;
                                 <span class="fee-item-label">Child</span>
                                 <span class="fee-item-price">₱80</span>
                             </div>
-                            <div class="fee-item">
-                                <span class="fee-item-label">Seniors & PWD</span>
-                                <span class="fee-item-price">₱120</span>
-                            </div>
                         </div>
                     </div>
                     <div class="fee-card">
@@ -985,10 +981,6 @@ PAGE_HEAD;
                             <div class="fee-item">
                                 <span class="fee-item-label">Child</span>
                                 <span class="fee-item-price">₱100</span>
-                            </div>
-                            <div class="fee-item">
-                                <span class="fee-item-label">Seniors & PWD</span>
-                                <span class="fee-item-price">₱144</span>
                             </div>
                         </div>
                     </div>
@@ -1057,10 +1049,6 @@ PAGE_HEAD;
                         <div style="flex:1; min-width:120px;">
                             <label style="display:block; color:#64748b; font-size:0.9rem; margin-bottom:0.5rem;">Children</label>
                             <input type="number" id="guestChildren" min="0" value="0" onchange="calculateTotal()" style="width:100%; padding:0.75rem; border:2px solid #e2e8f0; border-radius:0.5rem; font-size:1rem;">
-                        </div>
-                        <div style="flex:1; min-width:120px;">
-                            <label style="display:block; color:#64748b; font-size:0.9rem; margin-bottom:0.5rem;">Seniors/PWD</label>
-                            <input type="number" id="guestSeniors" min="0" value="0" onchange="calculateTotal()" style="width:100%; padding:0.75rem; border:2px solid #e2e8f0; border-radius:0.5rem; font-size:1rem;">
                         </div>
                     </div>
                 </div>
@@ -1443,7 +1431,6 @@ PAGE_HEAD;
         function calculateTotal() {
             const adults = parseInt(document.getElementById('guestAdults').value) || 0;
             const children = parseInt(document.getElementById('guestChildren').value) || 0;
-            const seniors = parseInt(document.getElementById('guestSeniors').value) || 0;
             const checkIn = new Date(document.getElementById('checkInDate').value);
             const checkOut = new Date(document.getElementById('checkOutDate').value);
 
@@ -1466,8 +1453,8 @@ PAGE_HEAD;
 
             // Calculate entrance fees based on tour type
             const fees = ENTRANCE_FEES[tourType];
-            const entranceTotal = (adults * fees.adult) + (children * fees.child) + (seniors * fees.senior);
-            const totalGuests = adults + children + seniors;
+            const entranceTotal = (adults * fees.adult) + (children * fees.child);
+            const totalGuests = adults + children;
 
             // Build bill breakdown
             let breakdownHtml = '<div class="bill-breakdown-content">';
@@ -1495,10 +1482,10 @@ PAGE_HEAD;
                 // Display grouped items
                 Object.values(groupedItems).forEach(item => {
                     const itemTotal = item.price * nights * item.quantity;
-                    const rateLabel = item.tourType === 'day' ? ' (Day Use)' : ' (Overnight)';
+                    const rateLabel = item.tourType === 'day' ? 'Day Use' : 'Night Use';
                     breakdownHtml += `
                         <div class="bill-line-item">
-                            <span class="bill-label">${item.name} x ${item.quantity} x ${nights} night(s)${rateLabel}</span>
+                            <span class="bill-label">${item.name} x ${item.quantity} (${rateLabel})</span>
                             <span class="bill-value">₱${itemTotal.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
                         </div>
                     `;
@@ -1521,14 +1508,6 @@ PAGE_HEAD;
                         <div class="bill-line-item">
                             <span class="bill-label">Child x ${children}</span>
                             <span class="bill-value">₱${(children * fees.child).toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
-                        </div>
-                    `;
-                }
-                if (seniors > 0) {
-                    breakdownHtml += `
-                        <div class="bill-line-item">
-                            <span class="bill-label">Senior/PWD x ${seniors}</span>
-                            <span class="bill-value">₱${(seniors * fees.senior).toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
                         </div>
                     `;
                 }
@@ -1564,7 +1543,7 @@ PAGE_HEAD;
 
             const adults = parseInt(document.getElementById('guestAdults').value) || 0;
             const children = parseInt(document.getElementById('guestChildren').value) || 0;
-            const seniors = parseInt(document.getElementById('guestSeniors').value) || 0;
+            const seniors = 0;
             const checkIn = document.getElementById('checkInDate').value;
             const checkOut = document.getElementById('checkOutDate').value;
 
@@ -1573,7 +1552,7 @@ PAGE_HEAD;
                 return;
             }
 
-            if (adults + children + seniors === 0) {
+            if (adults + children === 0) {
                 alert('Please enter at least one guest.');
                 return;
             }

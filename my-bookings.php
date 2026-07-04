@@ -37,9 +37,13 @@ $stmt->execute();
 $result = $stmt->get_result();
 $reservations = $result->fetch_all(MYSQLI_ASSOC);
 
-// Fetch reservation items for each reservation
+// Fetch reservation items for each reservation, including room/cottage image URLs
 foreach ($reservations as &$reservation) {
-    $itemsSql = "SELECT ri.* FROM reservation_items ri WHERE ri.reservation_id = ?";
+    $itemsSql = "SELECT ri.*, COALESCE(r.image_url, c.image_url) AS image_url
+        FROM reservation_items ri
+        LEFT JOIN rooms r ON ri.item_type = 'room' AND ri.item_id = r.id
+        LEFT JOIN cottages c ON ri.item_type = 'cottage' AND ri.item_id = c.id
+        WHERE ri.reservation_id = ?";
     $itemStmt = $conn->prepare($itemsSql);
     $itemStmt->bind_param("i", $reservation['id']);
     $itemStmt->execute();
@@ -83,65 +87,82 @@ foreach ($reservations as $reservation) {
 
         .booking-container {
             display: flex;
-            max-width: 1200px;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1100px;
             margin: 2rem auto;
-            gap: 2rem;
+            gap: 1.5rem;
+            padding: 0 1rem;
         }
 
         .tab-sidebar {
-            width: 250px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            padding: 1.5rem;
-            height: fit-content;
-            position: sticky;
-            top: 2rem;
+            width: 100%;
+            max-width: 740px;
+            background: transparent;
+            border-radius: 20px;
+            box-shadow: none;
+            padding: 0;
+            height: auto;
+            position: static;
+            top: auto;
+            margin: 0 auto 0.75rem;
+            text-align: center;
         }
 
         .tab-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #667eea;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0;
+            border-bottom: none;
         }
 
         .tab-buttons {
             display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
         }
 
         .tab-btn {
-            padding: 1rem;
-            border: 2px solid #e0e0e0;
+            flex: 0 1 auto;
+            min-width: 120px;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e5e7eb;
             background: white;
-            border-radius: 8px;
+            border-radius: 999px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: left;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #666;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
         }
 
         .tab-btn:hover {
-            border-color: #667eea;
-            color: #667eea;
-            transform: translateX(5px);
+            border-color: #c7d2fe;
+            color: #3730a3;
+            transform: translateY(-0.5px);
         }
 
         .tab-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #ff7a3d;
             color: white;
-            border-color: #667eea;
+            border-color: #ff7a3d;
+            box-shadow: 0 8px 18px rgba(255, 122, 61, 0.2);
         }
 
         .tab-btn i {
-            margin-right: 0.5rem;
-            width: 20px;
+            margin-right: 0.35rem;
+            width: auto;
         }
 
         .tab-content {
@@ -209,9 +230,23 @@ foreach ($reservations as $reservation) {
 
         .chosen-items {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(2, minmax(300px, 1fr));
             gap: 1.5rem;
             margin-bottom: 2rem;
+        }
+
+        .item-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .item-panel .section-title {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #333;
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
         .item-card {
@@ -219,6 +254,7 @@ foreach ($reservations as $reservation) {
             border-radius: 12px;
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #ffffff;
         }
 
         .item-card:hover {
@@ -228,35 +264,45 @@ foreach ($reservations as $reservation) {
 
         .item-image {
             width: 100%;
-            height: 200px;
-            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            height: 180px;
+            max-height: 180px;
+            background: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #666;
-            font-size: 3rem;
+            overflow: hidden;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
         }
 
         .item-details {
             padding: 1.5rem;
+            background: #ffffff;
         }
 
         .item-name {
             font-size: 1.3rem;
-            font-weight: 600;
-            color: #333;
+            font-weight: 700;
+            color: #111827;
             margin-bottom: 0.5rem;
         }
 
         .item-meta {
-            color: #666;
-            margin-bottom: 0.3rem;
+            color: #334155;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
         }
 
         .item-price {
             font-size: 1.2rem;
-            font-weight: 600;
-            color: #667eea;
+            font-weight: 700;
+            color: #1d4ed8;
             margin-bottom: 1rem;
         }
 
@@ -283,54 +329,69 @@ foreach ($reservations as $reservation) {
         }
 
         .guests-section {
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
+            background: #eef2ff;
+            border-radius: 18px;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1.75rem;
         }
 
         .guests-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 0;
         }
 
         .guest-item {
             text-align: center;
-            padding: 1rem;
+            padding: 0.9rem 0.9rem;
             background: white;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            border: 1px solid #dbeafe;
+            min-height: 108px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(99, 102, 241, 0.08);
         }
 
         .guest-number {
-            font-size: 2rem;
-            font-weight: 600;
-            color: #667eea;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #4f46e5;
+            margin-bottom: 0.35rem;
         }
 
         .guest-label {
-            color: #666;
-            font-size: 0.9rem;
+            color: #475569;
+            font-size: 0.85rem;
+            letter-spacing: 0.01em;
         }
 
         .total-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            border-radius: 12px;
-            padding: 2rem;
+            border-radius: 20px;
+            padding: 1.25rem 1.5rem;
             text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(102, 126, 234, 0.14);
         }
 
         .total-label {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            opacity: 0.95;
+            letter-spacing: 0.05em;
         }
 
         .total-amount {
-            font-size: 3rem;
-            font-weight: 600;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
         }
 
         .empty-state {
@@ -369,10 +430,12 @@ foreach ($reservations as $reservation) {
         @media (max-width: 768px) {
             .booking-container {
                 flex-direction: column;
+                align-items: center;
             }
 
             .tab-sidebar {
                 width: 100%;
+                max-width: 100%;
                 position: relative;
                 top: 0;
             }
@@ -397,21 +460,20 @@ foreach ($reservations as $reservation) {
 </head>
 <body>
     <div class="booking-container">
-        <!-- Tab Sidebar -->
         <div class="tab-sidebar">
             <h3 class="tab-title">Reservation Type</h3>
             <div class="tab-buttons">
                 <button class="tab-btn active" onclick="showTab('current')">
                     <i class="fas fa-calendar-check"></i>
-                    Current Reservation
-                    <span style="float: right; background: #667eea; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">
+                    Current
+                    <span style="background: #ffffff; color: #334155; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">
                         <?php echo count($currentReservations); ?>
                     </span>
                 </button>
                 <button class="tab-btn" onclick="showTab('past')">
                     <i class="fas fa-history"></i>
-                    Past Reservation
-                    <span style="float: right; background: #ccc; color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem;">
+                    Past
+                    <span style="background: #f3f4f6; color: #475569; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">
                         <?php echo count($pastReservations); ?>
                     </span>
                 </button>
@@ -493,58 +555,64 @@ foreach ($reservations as $reservation) {
                             </div>
 
                             <div class="reservation-content">
-                                <h2 class="section-title">Chosen Room</h2>
                                 <div class="chosen-items">
-                                    <?php 
-                                    $roomItems = array_filter($reservation['items'], function($item) {
-                                        return $item['item_type'] === 'room';
-                                    });
-                                    
-                                    if (!empty($roomItems)):
-                                        foreach ($roomItems as $item): ?>
-                                            <div class="item-card">
-                                                <div class="item-image">
-                                                    <?php if ($item['item_type'] === 'room'): ?>
-                                                        <i class="fas fa-bed"></i>
-                                                    <?php else: ?>
-                                                        <i class="fas fa-home"></i>
-                                                    <?php endif; ?>
+                                    <div class="item-panel">
+                                        <h2 class="section-title">Choosen Room</h2>
+                                        <?php 
+                                        $roomItems = array_filter($reservation['items'], function($item) {
+                                            return $item['item_type'] === 'room';
+                                        });
+                                        
+                                        if (!empty($roomItems)):
+                                            foreach ($roomItems as $item): ?>
+                                                <div class="item-card">
+                                                    <div class="item-image">
+                                                        <?php if (!empty($item['image_url'])): ?>
+    <img src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="<?php echo htmlspecialchars($item['item_name']); ?>">
+<?php else: ?>
+    <i class="fas fa-bed"></i>
+<?php endif; ?>
+                                                    </div>
+                                                    <div class="item-details">
+                                                        <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
+                                                        <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
+                                                        <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
+                                                    </div>
                                                 </div>
-                                                <div class="item-details">
-                                                    <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
-                                                    <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
-                                                    <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <p>No rooms selected.</p>
-                                    <?php endif; ?>
-                                </div>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <p>No rooms selected.</p>
+                                        <?php endif; ?>
+                                    </div>
 
-                                <h2 class="section-title">Chosen Cottage</h2>
-                                <div class="chosen-items">
-                                    <?php 
-                                    $cottageItems = array_filter($reservation['items'], function($item) {
-                                        return $item['item_type'] === 'cottage';
-                                    });
-                                    
-                                    if (!empty($cottageItems)):
-                                        foreach ($cottageItems as $item): ?>
-                                            <div class="item-card">
-                                                <div class="item-image">
-                                                    <i class="fas fa-home"></i>
+                                    <div class="item-panel">
+                                        <h2 class="section-title">Choosen Cottage</h2>
+                                        <?php 
+                                        $cottageItems = array_filter($reservation['items'], function($item) {
+                                            return $item['item_type'] === 'cottage';
+                                        });
+                                        
+                                        if (!empty($cottageItems)):
+                                            foreach ($cottageItems as $item): ?>
+                                                <div class="item-card">
+                                                    <div class="item-image">
+                                                        <?php if (!empty($item['image_url'])): ?>
+    <img src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="<?php echo htmlspecialchars($item['item_name']); ?>">
+<?php else: ?>
+    <i class="fas fa-home"></i>
+<?php endif; ?>
+                                                    </div>
+                                                    <div class="item-details">
+                                                        <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
+                                                        <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
+                                                        <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
+                                                    </div>
                                                 </div>
-                                                <div class="item-details">
-                                                    <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
-                                                    <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
-                                                    <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <p>No cottages selected.</p>
-                                    <?php endif; ?>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <p>No cottages selected.</p>
+                                        <?php endif; ?>
+                                    </div>
                                 </div>
 
                                 <h2 class="section-title">Total Guests</h2>
@@ -558,10 +626,7 @@ foreach ($reservations as $reservation) {
                                             <div class="guest-number"><?php echo $reservation['children']; ?></div>
                                             <div class="guest-label">Kids</div>
                                         </div>
-                                        <div class="guest-item">
-                                            <div class="guest-number"><?php echo $reservation['seniors']; ?></div>
-                                            <div class="guest-label">Seniors</div>
-                                        </div>
+
                                         <div class="guest-item">
                                             <div class="guest-number"><?php echo $reservation['adults'] + $reservation['children'] + $reservation['seniors']; ?></div>
                                             <div class="guest-label">Total Guests</div>
@@ -669,58 +734,64 @@ foreach ($reservations as $reservation) {
                             </div>
 
                             <div class="reservation-content">
-                                <h2 class="section-title">Chosen Room</h2>
                                 <div class="chosen-items">
-                                    <?php 
-                                    $roomItems = array_filter($reservation['items'], function($item) {
-                                        return $item['item_type'] === 'room';
-                                    });
-                                    
-                                    if (!empty($roomItems)):
-                                        foreach ($roomItems as $item): ?>
-                                            <div class="item-card">
-                                                <div class="item-image">
-                                                    <?php if ($item['item_type'] === 'room'): ?>
-                                                        <i class="fas fa-bed"></i>
-                                                    <?php else: ?>
-                                                        <i class="fas fa-home"></i>
-                                                    <?php endif; ?>
+                                    <div class="item-panel">
+                                        <h2 class="section-title">Choosen Room</h2>
+                                        <?php 
+                                        $roomItems = array_filter($reservation['items'], function($item) {
+                                            return $item['item_type'] === 'room';
+                                        });
+                                        
+                                        if (!empty($roomItems)):
+                                            foreach ($roomItems as $item): ?>
+                                                <div class="item-card">
+                                                    <div class="item-image">
+                                                        <?php if (!empty($item['image_url'])): ?>
+    <img src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="<?php echo htmlspecialchars($item['item_name']); ?>">
+<?php else: ?>
+    <i class="fas fa-bed"></i>
+<?php endif; ?>
+                                                    </div>
+                                                    <div class="item-details">
+                                                        <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
+                                                        <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
+                                                        <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
+                                                    </div>
                                                 </div>
-                                                <div class="item-details">
-                                                    <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
-                                                    <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
-                                                    <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <p>No rooms selected.</p>
-                                    <?php endif; ?>
-                                </div>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <p>No rooms selected.</p>
+                                        <?php endif; ?>
+                                    </div>
 
-                                <h2 class="section-title">Chosen Cottage</h2>
-                                <div class="chosen-items">
-                                    <?php 
-                                    $cottageItems = array_filter($reservation['items'], function($item) {
-                                        return $item['item_type'] === 'cottage';
-                                    });
-                                    
-                                    if (!empty($cottageItems)):
-                                        foreach ($cottageItems as $item): ?>
-                                            <div class="item-card">
-                                                <div class="item-image">
-                                                    <i class="fas fa-home"></i>
+                                    <div class="item-panel">
+                                        <h2 class="section-title">Choosen Cottage</h2>
+                                        <?php 
+                                        $cottageItems = array_filter($reservation['items'], function($item) {
+                                            return $item['item_type'] === 'cottage';
+                                        });
+                                        
+                                        if (!empty($cottageItems)):
+                                            foreach ($cottageItems as $item): ?>
+                                                <div class="item-card">
+                                                    <div class="item-image">
+                                                        <?php if (!empty($item['image_url'])): ?>
+    <img src="<?php echo htmlspecialchars($item['image_url']); ?>" alt="<?php echo htmlspecialchars($item['item_name']); ?>">
+<?php else: ?>
+    <i class="fas fa-home"></i>
+<?php endif; ?>
+                                                    </div>
+                                                    <div class="item-details">
+                                                        <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
+                                                        <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
+                                                        <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
+                                                    </div>
                                                 </div>
-                                                <div class="item-details">
-                                                    <h3 class="item-name"><?php echo htmlspecialchars($item['item_name']); ?></h3>
-                                                    <p class="item-meta">Good for <?php echo $item['capacity']; ?> guests</p>
-                                                    <p class="item-price">₱<?php echo number_format($item['price'], 2); ?></p>
-                                                </div>
-                                            </div>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
-                                        <p>No cottages selected.</p>
-                                    <?php endif; ?>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <p>No cottages selected.</p>
+                                        <?php endif; ?>
+                                    </div>
                                 </div>
 
                                 <h2 class="section-title">Total Guests</h2>
@@ -734,10 +805,7 @@ foreach ($reservations as $reservation) {
                                             <div class="guest-number"><?php echo $reservation['children']; ?></div>
                                             <div class="guest-label">Kids</div>
                                         </div>
-                                        <div class="guest-item">
-                                            <div class="guest-number"><?php echo $reservation['seniors']; ?></div>
-                                            <div class="guest-label">Seniors</div>
-                                        </div>
+
                                         <div class="guest-item">
                                             <div class="guest-number"><?php echo $reservation['adults'] + $reservation['children'] + $reservation['seniors']; ?></div>
                                             <div class="guest-label">Total Guests</div>
@@ -834,3 +902,8 @@ foreach ($reservations as $reservation) {
     </script>
 </body>
 </html>
+
+
+
+
+
